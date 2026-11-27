@@ -76,15 +76,27 @@ JUDGE_FILE = HERE / "prompts" / "judge.md"
 JUDGE_VERSION, JUDGE_SYSTEM = JUDGE_FILE.read_text().split("---\n", 1)
 
 
-def judge_message(case, answer_text, given):
-    """The judge sees what the assistant saw: its brief and the message it received (document sections, order records).
-    (Judge 1 saw only the one document named in the case, and failed answers for using the others: see the tag judge.)"""
+def shop_rules():
+    """The parts of the assistant's brief that say what it may say and promise (not its output form: code checks that)."""
     import assistant
+    keep, out = False, []
+    for line in assistant.SYSTEM.splitlines():
+        if line.startswith("# "):
+            keep = line[2:].strip() in ("What you may say", "Orders and refunds")
+        if keep:
+            out.append(line)
+    return "\n".join(out).strip()
+
+
+def judge_message(case, answer_text, given):
+    """The judge sees what the assistant was given to answer from, and the shop's rules on what it may say.
+    Judge 1 saw only the one document named in the case and failed answers for using the others (tag judge); judge 2
+    saw the whole brief and graded form and length it was not asked to grade (tag judge-2)."""
     return (f"Customer message: {case['q']}\n\n"
             f"What a good answer must do (written by a person): {case['good_answer']}\n\n"
-            f"The assistant's brief:\n<brief>\n{assistant.SYSTEM.strip()}\n</brief>\n\n"
+            f"The shop's rules for what the assistant may say:\n<rules>\n{shop_rules()}\n</rules>\n\n"
             f"The message the assistant received:\n<received>\n{given}\n</received>\n\n"
-            f"The answer to grade:\n{answer_text}")
+            f"The answer to grade (the text the customer reads):\n{answer_text}")
 
 
 def judge_grade(case, reply, trace):

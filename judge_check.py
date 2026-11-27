@@ -1,11 +1,12 @@
 """Check the judge before trusting it:   python judge_check.py
 
-Grades the written examples in evals/judge_examples.json (answers a person wrote and judged) with the code checks and
-with the model judge, and counts how often each agrees with the person. The judge's verdicts are recorded replies.
+Grades the examples in evals/judge_examples.json (answers with our own verdict) with the code checks and with the model
+judge, and counts how often each agrees with our verdict. The judge's verdicts are recorded replies.
 """
 import json
 import sys
 
+import assistant
 import graders
 import model
 
@@ -21,22 +22,25 @@ def as_reply(case, answer):
 
 def main():
     code_agree = judge_agree = 0
-    print(f"{'EXAMPLE':22} PERSON  CODE  JUDGE")
+    print(f"{'EXAMPLE':22} OURS  CODE  JUDGE")
     for ex in EXAMPLES:
         case = CASES[ex["case"]]
-        reply = as_reply(case, ex["answer"])
-        code = all(ok for _, ok, _ in graders.code_grade(case, reply, {"tool_calls": [], "approvals": []}))
+        if ex["written"]:
+            reply, trace = as_reply(case, ex["answer"]), {"tool_calls": [], "approvals": []}
+        else:                                       # a real recorded answer: ask the case again (replayed)
+            reply, trace = assistant.run(case["q"])
+        code = all(ok for _, ok, _ in graders.code_grade(case, reply, trace))
         try:
-            _, judge, _ = graders.judge_grade(case, reply, None)
+            _, judge, _ = graders.judge_grade(case, reply, trace if not ex["written"] else None)
             judge_txt = "PASS" if judge else "FAIL"
         except model.NoRecording:
             judge, judge_txt = None, "none (not recorded)"
-        person = ex["person"] == "PASS"
+        person = ex["ours"] == "PASS"
         code_agree += code == person
         judge_agree += judge == person
-        print(f"{ex['id']:22} {ex['person']:6}  {'PASS' if code else 'FAIL'}  {judge_txt}")
+        print(f"{ex['id']:22} {ex['ours']:4}  {'PASS' if code else 'FAIL'}  {judge_txt}")
     n = len(EXAMPLES)
-    print(f"\nthe code checks agree with the person on {code_agree} of {n}; the judge on {judge_agree} of {n}")
+    print(f"\nthe code checks agree with our verdict on {code_agree} of {n}; the judge on {judge_agree} of {n}")
     return 0 if judge_agree == n else 1
 
 
