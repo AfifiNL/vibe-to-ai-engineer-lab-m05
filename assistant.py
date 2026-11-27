@@ -1,6 +1,8 @@
-"""Larkfield support assistant, version 6: a fixed workflow: the code looks up named orders (at most three) and files refund requests from the answer's refund field; refunds wait for a person.
+"""Larkfield support assistant: a fixed workflow. The code looks up the orders a question names (at most three) and
+files a refund request from the answer's refund field; refunds wait for a person. The model only writes the answer.
 
-It still pastes every shop document into every question (module 3 fixes that), but it may now say it does not know.
+It sends only the document sections a question needs (picked by meaning and by keyword, module 3), and it may say that
+it does not know. Its brief is prompts/support.md; the brief's "version:" line says which version is answering.
 """
 from pathlib import Path
 
