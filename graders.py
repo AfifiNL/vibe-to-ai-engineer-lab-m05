@@ -76,15 +76,14 @@ JUDGE_FILE = HERE / "prompts" / "judge.md"
 JUDGE_VERSION, JUDGE_SYSTEM = JUDGE_FILE.read_text().split("---\n", 1)
 
 
-def judge_message(case, answer_text, trace):
-    docs = ""
-    if case.get("source"):
-        docs = f"<document name=\"{case['source']}\">\n{(HERE / 'docs' / case['source']).read_text()}\n</document>"
-    records = [c["result"] for c in (trace or {}).get("tool_calls", [])]
+def judge_message(case, answer_text, given):
+    """The judge sees what the assistant saw: its brief and the message it received (document sections, order records).
+    (Judge 1 saw only the one document named in the case, and failed answers for using the others: see the tag judge.)"""
+    import assistant
     return (f"Customer message: {case['q']}\n\n"
             f"What a good answer must do (written by a person): {case['good_answer']}\n\n"
-            f"Shop documents:\n{docs or '(none: the documents do not answer this message)'}\n\n"
-            f"Order records:\n{json.dumps(records, ensure_ascii=False) if records else '(none)'}\n\n"
+            f"The assistant's brief:\n<brief>\n{assistant.SYSTEM.strip()}\n</brief>\n\n"
+            f"The message the assistant received:\n<received>\n{given}\n</received>\n\n"
             f"The answer to grade:\n{answer_text}")
 
 
@@ -94,7 +93,11 @@ def judge_grade(case, reply, trace):
     import model
     data, _ = contract.read(reply)
     text = data["answer"] if data else reply
-    raw = model.ask(JUDGE_SYSTEM, [{"role": "user", "content": judge_message(case, text, trace)}])
+    given = (trace or {}).get("given")
+    if given is None:                      # a written example: the assistant would have received these sections
+        import assistant
+        given = assistant.build_prompt(case["q"])[1][0]["content"]
+    raw = model.ask(JUDGE_SYSTEM, [{"role": "user", "content": judge_message(case, text, given)}])
     try:
         v = json.loads(raw.strip())
         verdict, reason = str(v["verdict"]).upper(), str(v["reason"])

@@ -50,6 +50,7 @@ def run(question):
         if ids[MAX_LOOKUPS:]:
             note += f"\nNot looked up (limit of {MAX_LOOKUPS} per question): {', '.join(ids[MAX_LOOKUPS:])}. A colleague will check those."
         messages = [{"role": "user", "content": messages[0]["content"] + "\n\n" + note}]
+    trace["given"] = messages[0]["content"]           # what the model was given (the judge reads the same)
     raw = model.ask(system, messages)
     data, problem = contract.read(raw)
     if data is None:
