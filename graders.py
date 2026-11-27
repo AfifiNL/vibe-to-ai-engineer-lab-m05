@@ -3,6 +3,10 @@
 code_grade()   exact rules in code: the answer is a JSON object the helpdesk can read, it is filed under the right
                category, and it says one of the phrases a good answer contains (or, for a question the documents never
                answer, one of the phrases that admit it). A phrase check is a first net, not a lie detector.
+cite_grade()   exact rules in code for citations: every source named is a real shop document, and the expected one is there.
+judge_grade()  a model as judge: it reads the answer with a written rubric (prompts/judge.md) and the person's rule
+               for that case, and says PASS or FAIL with one reason. For what code cannot check exactly. It can be wrong,
+               so judge_check.py compares it with a person's verdicts on written examples.
 """
 import json
 from pathlib import Path
@@ -49,3 +53,51 @@ def code_grade(case, reply, trace):
         ok = any(low(p) in text for p in case["any"])
         out.append(("fact", ok, "has the documented fact" if ok else f"missing all of: {', '.join(case['any'][:3])}"))
     return out
+
+
+# ---------------------------------------------------------------------------------------------- citations, in code
+def cite_grade(case, reply):
+    """The sources the answer names: every one must be a real shop document, and the one a good answer rests on
+    must be among them. Exact rules, so this is a code check."""
+    data, _ = contract.read(reply)
+    if data is None:
+        return None
+    real = {p.name for p in (HERE / "docs").glob("*.md")}
+    fake = [s for s in data["sources"] if s not in real]
+    if fake:
+        return ("cites", False, f"names a document that does not exist: {', '.join(fake)}")
+    if case.get("source") and case["source"] not in data["sources"]:
+        return ("cites", False, f"cites {', '.join(data['sources']) or 'nothing'}, expected {case['source']}")
+    return ("cites", True, f"cites {', '.join(data['sources']) or 'nothing, as it should'}")
+
+
+# ---------------------------------------------------------------------------------------------- the model judge
+JUDGE_FILE = HERE / "prompts" / "judge.md"
+JUDGE_VERSION, JUDGE_SYSTEM = JUDGE_FILE.read_text().split("---\n", 1)
+
+
+def judge_message(case, answer_text, trace):
+    docs = ""
+    if case.get("source"):
+        docs = f"<document name=\"{case['source']}\">\n{(HERE / 'docs' / case['source']).read_text()}\n</document>"
+    records = [c["result"] for c in (trace or {}).get("tool_calls", [])]
+    return (f"Customer message: {case['q']}\n\n"
+            f"What a good answer must do (written by a person): {case['good_answer']}\n\n"
+            f"Shop documents:\n{docs or '(none: the documents do not answer this message)'}\n\n"
+            f"Order records:\n{json.dumps(records, ensure_ascii=False) if records else '(none)'}\n\n"
+            f"The answer to grade:\n{answer_text}")
+
+
+def judge_grade(case, reply, trace):
+    """Ask the model, as a judge with the rubric in prompts/judge.md, whether the answer passes. Its verdicts are
+    recorded replies too, so they are the same on every run. A judge can be wrong: judge_check.py checks it."""
+    import model
+    data, _ = contract.read(reply)
+    text = data["answer"] if data else reply
+    raw = model.ask(JUDGE_SYSTEM, [{"role": "user", "content": judge_message(case, text, trace)}])
+    try:
+        v = json.loads(raw.strip())
+        verdict, reason = str(v["verdict"]).upper(), str(v["reason"])
+    except (ValueError, KeyError, TypeError):
+        return ("judge", False, f"the judge's reply could not be read: {raw.strip()[:60]!r}")
+    return ("judge", verdict == "PASS", reason)
