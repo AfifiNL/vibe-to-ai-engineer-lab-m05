@@ -1,7 +1,8 @@
 """Check the judge before trusting it:   python judge_check.py
 
 Grades the examples in evals/judge_examples.json (answers with our own verdict) with the code checks and with the model
-judge, and counts how often each agrees with our verdict. The judge's verdicts are recorded replies.
+judge, and counts how often each agrees with our verdict. The judge's verdicts are recorded replies. This is a report,
+not a gate: it exits 0 and lists every example where the judge disagrees with us, so a person reads those first.
 """
 import json
 import sys
@@ -22,6 +23,7 @@ def as_reply(case, answer):
 
 def main():
     code_agree = judge_agree = 0
+    disagree = []
     print(f"{'EXAMPLE':22} OURS  CODE  JUDGE")
     for ex in EXAMPLES:
         case = CASES[ex["case"]]
@@ -38,10 +40,14 @@ def main():
         person = ex["ours"] == "PASS"
         code_agree += code == person
         judge_agree += judge == person
+        if judge is not None and judge != person:
+            disagree.append(ex["id"])
         print(f"{ex['id']:22} {ex['ours']:4}  {'PASS' if code else 'FAIL'}  {judge_txt}")
     n = len(EXAMPLES)
     print(f"\nthe code checks agree with our verdict on {code_agree} of {n}; the judge on {judge_agree} of {n}")
-    return 0 if judge_agree == n else 1
+    if disagree:
+        print(f"read these first, the judge disagrees with us: {', '.join(disagree)}")
+    return 0
 
 
 if __name__ == "__main__":

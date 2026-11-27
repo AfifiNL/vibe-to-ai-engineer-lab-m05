@@ -111,8 +111,9 @@ def main(save=False):
     print(f"(cost is an estimate, not an invoice; the judge's own cost for this run: ${sum(r['judge_cost'] for r in results):.4f})")
     known = [cid for cid, v in now["cases"].items() if old and cid in old["cases"] and not (old["cases"][cid]["code"] and old["cases"][cid]["judge"])
              and cid not in regressions and not (v["code"] and v["judge"])]
-    if known:
-        print(f"still failing, as in the release: {', '.join(known)}")
+    notes = json.loads((HERE / "evals" / "known.json").read_text()) if (HERE / "evals" / "known.json").exists() else {}
+    for cid in known:
+        print(f"still failing, as in the release: {cid}" + (f": {notes[cid]}" if cid in notes else ""))
     better = [cid for cid, v in now["cases"].items() if old and cid in old["cases"]
               and ((not old["cases"][cid]["code"] and v["code"]) or (not old["cases"][cid]["judge"] and v["judge"]))]
     if better:

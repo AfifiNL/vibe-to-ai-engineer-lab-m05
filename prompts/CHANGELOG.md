@@ -7,6 +7,17 @@ changed without a note cannot pass.
 ## version 6 — 27 Nov 2026 — fingerprint 029943b08edb
 - Shorter answers: "Answer in one short sentence." instead of "at most four sentences". Reason: shorter answers
   cost less and arrive sooner.
+- NOT RELEASED. `python3 eval.py` showed it cheaper ($0.27 instead of $0.30 per 1,000 answers, an estimate) and faster
+  (median 10.7 s instead of 14.3 s), but two answers that passed in the release now fail the judge: where-order
+  (squeezed into one sentence, it promises that a colleague will check the delivery) and delivery-refund (it adds a
+  deadline for the parcel to reach us). check.py, the module 1–4 checks, still said all checks pass. The brief went
+  back to version 5.
+
+## module 5 — 27 Nov 2026 (the brief is unchanged, still version 5)
+- An eval suite: `evals/cases.json` (23 customer messages, each with what a good answer must contain), code checks
+  and a model judge with a written rubric (`prompts/judge.md`, checked by `judge_check.py`), and a score sheet with
+  budgets for cost and waiting time (`evals/budgets.json`) against the release scores (`scores/release.json`).
+- Rule: a change to the brief is released only when `python3 eval.py` shows no regression and no budget over.
 
 ## version 5 — 27 Nov 2026 — fingerprint 5d631f0b114e
 - From agent to workflow. The model no longer asks for tools: the code looks up the orders a question names (at most

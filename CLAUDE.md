@@ -5,6 +5,8 @@ and orders are invented.
 
 - If `check.py` exists, run `python3 check.py` after every change and report the result line by line. If it does not
   exist yet, say so; do not create one unless asked.
+- Before any change to `prompts/support.md` is called done, run `python3 eval.py` and show the score sheet. A change
+  with a REGRESSION or OVER BUDGET line is not released.
 - Do not edit anything in `docs/` (the shop's documents) or `recordings/` (recorded model replies) unless asked.
 - Never open, print or show the `.env` file or any API key.
 - Keep `model.py` as the only place that talks to a model.
