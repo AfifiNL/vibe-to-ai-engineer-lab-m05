@@ -4,6 +4,10 @@ Every change to `prompts/support.md` raises its `version:` line and gets an entr
 `python3 check.py` prints for the new brief. The check fails when the brief no longer matches its entry, so a brief
 changed without a note cannot pass.
 
+## version 6 — 27 Nov 2026 — fingerprint 029943b08edb
+- Shorter answers: "Answer in one short sentence." instead of "at most four sentences". Reason: shorter answers
+  cost less and arrive sooner.
+
 ## version 5 — 27 Nov 2026 — fingerprint 5d631f0b114e
 - From agent to workflow. The model no longer asks for tools: the code looks up the orders a question names (at most
   three) and adds the records to the message; the answer has a refund field, and the code files the request for a
