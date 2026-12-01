@@ -21,3 +21,6 @@ regressions), `done` (back to version 5, the suite as the release rule).
 After `done`: `repeats` (five live answers per case on versions 5 and 6, recorded 1 Dec 2026; `evals/repeats/`).
 Then `faq-split` (the FAQ cut into one section per question: instalments passes, eval.py sees a regression in
 bathroom) and `faq-held` (not released: back to the released search; repeat runs on the change, column v5-faq).
+
+Your turn: `YOUR-TURN.md` has the module task, one task per lesson and an examiner prompt. It lives on the latest
+version of the lab (branch `master`, after `faq-held`); every task runs on recorded replies.
