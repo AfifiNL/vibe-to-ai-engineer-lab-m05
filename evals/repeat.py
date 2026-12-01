@@ -110,7 +110,7 @@ def report():
         return
     cases = {c["id"]: c for c in graders.EVALS["cases"]}
     table, meta = {}, []
-    for f in files:
+    for f in sorted(files, key=lambda f: json.loads(f.read_text())["recorded"]):
         d = json.loads(f.read_text())
         use_brief(d["brief"])
         meta.append(d)
@@ -124,11 +124,12 @@ def report():
             cell["graded"] += 1
             cell["ok"] += bool(code and r["judge"])
     labels = [d["label"] for d in meta]
+    w = max(14, max(len(l) for l in labels) + 10)
     for d in meta:
-        print(f"{d['label']:4} {d['from']}: recorded {d['recorded']}, {d['model']} through {d['provider']}, "
+        print(f"{d['label']:6} {d['from']}: recorded {d['recorded']}, {d['model']} through {d['provider']}, "
               f"{d['runs_per_case']} answers per case, each judged once")
     print("\nANSWERS THAT PASS BOTH THE CODE CHECKS AND THE JUDGE (of the answers received)")
-    print(f"{'CASE':20}" + "".join(f"{'one run ' + l:>14}{'repeats ' + l:>14}" for l in labels))
+    print(f"{'CASE':20}" + "".join(f"{'one run ' + l:>{w}}{'repeats ' + l:>{w}}" for l in labels))
     moved = {l: [] for l in labels}
     for cid in cases:
         row = f"{cid:20}"
@@ -140,7 +141,7 @@ def report():
             rate = f"{c['ok']}/{c['graded']}" + (f" ({c['failed_calls']} err)" if c["failed_calls"] else "")
             if 0 < c["ok"] < c["graded"]:
                 moved[l].append(cid)
-            row += f"{one_run:>14}{rate:>14}"
+            row += f"{one_run:>{w}}{rate:>{w}}"
         print(row)
     for l in labels:
         tot = sum(c["ok"] for c in table[l].values())

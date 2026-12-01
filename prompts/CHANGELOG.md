@@ -10,6 +10,13 @@ changed without a note cannot pass.
   accept card payments and PayPal.") never reached the model. Reason: the known failure `instalments`.
 - Every picking call now sees four more section titles, so its prompt changed for every question: those calls (and
   any answer whose sections changed) were recorded once, live (`record-missing`), before `python3 eval.py`.
+- NOT RELEASED. `python3 eval.py` (saved step `faq-split`): instalments and refund now pass, but bathroom, which
+  passed in the release, now fails (the new picking call did not send the "Placement" section). By the release rule
+  that is a regression, so `retrieve.py` went back to the released version.
+- Five live runs per case on the change (`python3 evals/repeat.py`, column v5-faq): instalments 5 of 5 (2 of 5
+  before), bathroom 3 of 5 (3 of 5 before as well), 97 of 115 answers in all (97 before). So the regression the suite
+  found is within the noise, and the fix is real. The rule as written reads one recorded reply per case, so it could
+  not tell the two apart. The change waits for a release rule that reads pass rates over several runs.
 
 ## version 6 — 27 Nov 2026 — fingerprint 029943b08edb
 - Shorter answers: "Answer in one short sentence." instead of "at most four sentences". Reason: shorter answers

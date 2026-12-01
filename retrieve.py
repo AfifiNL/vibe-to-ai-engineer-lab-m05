@@ -35,31 +35,8 @@ def sections():
                 lines.append(line)
         if current is not None:
             out.append({"doc": p.name, "title": f"{title}: {current}", "text": "\n".join(lines).strip()})
-        elif title and FAQ_Q.search(p.read_text()):
-            out += faq_sections(p, title)
         elif title:
             out.append({"doc": p.name, "title": title, "text": p.read_text()})
-    return out
-
-
-# A page of questions and answers with no '## ' headings (the FAQ) used to be one section titled "Frequently asked
-# questions": a title too vague for the meaning search to pick, and a long text that dilutes keyword scores. So the
-# instalments answer never reached the model. Now each bold question is its own section, titled by the question.
-FAQ_Q = re.compile(r"^\*\*(.+\?)\*\*$", re.M)
-
-
-def faq_sections(p, title):
-    out, current, lines = [], None, []
-    for line in p.read_text().splitlines():
-        m = FAQ_Q.match(line)
-        if m:
-            if current is not None:
-                out.append({"doc": p.name, "title": f"{title}: {current}", "text": "\n".join(lines).strip()})
-            current, lines = m.group(1).strip(), []
-        elif current is not None:
-            lines.append(line)
-    if current is not None:
-        out.append({"doc": p.name, "title": f"{title}: {current}", "text": "\n".join(lines).strip()})
     return out
 
 

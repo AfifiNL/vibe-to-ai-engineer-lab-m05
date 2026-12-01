@@ -19,3 +19,5 @@ The git tags mark the states shown in the course: `start`, `eval-set`, `judge` (
 `judge-2` (second judge, grades form it was not asked to), `judge-fixed`, `scores`, `shorter` (the tempting change, two
 regressions), `done` (back to version 5, the suite as the release rule).
 After `done`: `repeats` (five live answers per case on versions 5 and 6, recorded 1 Dec 2026; `evals/repeats/`).
+Then `faq-split` (the FAQ cut into one section per question: instalments passes, eval.py sees a regression in
+bathroom) and `faq-held` (not released: back to the released search; repeat runs on the change, column v5-faq).
