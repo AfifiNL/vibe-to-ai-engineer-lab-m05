@@ -1,5 +1,5 @@
 {
  "why": "Cases that already failed in the release, with what we found when we read them. eval.py shows these notes; they are not regressions, but they stay on the list until they are fixed.",
- "instalments": "the FAQ says no instalments, but search never hands the FAQ over. A fix exists (saved step faq-split: each FAQ question its own section; 5 of 5 in repeat runs) and is held: eval.py's one-reply rule saw a regression in bathroom that repeat runs show is noise",
+ "instalments": "the FAQ says no instalments, but search never hands the FAQ over. A fix exists (saved step faq-split: each FAQ question its own section; instalments 5 of 5 in repeat runs) and is held: eval.py saw a regression in bathroom (3 of 5 before and after: likely noise), and repeat runs show custom-return dropping from 4 of 5 to 2 of 5 (the new search left out its section): maybe a real cost",
  "refund": "only the judge fails it; we read the answer and it is right; see judge_check.py"
 }

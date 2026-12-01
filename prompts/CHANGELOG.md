@@ -17,6 +17,12 @@ changed without a note cannot pass.
   before), bathroom 3 of 5 (3 of 5 before as well), 97 of 115 answers in all (97 before). So the regression the suite
   found is within the noise, and the fix is real. The rule as written reads one recorded reply per case, so it could
   not tell the two apart. The change waits for a release rule that reads pass rates over several runs.
+- Correction, 1 Dec 2026 (after an independent reading of the course script): the repeat runs on the change show
+  more than the two cases above. custom-return dropped from 4 of 5 to 2 of 5: in all three failures the new picking
+  call left out the "Custom lampshades" section (1 failure in 5 before the change, the same way). lost-order dropped
+  from 5 of 5 to 3 of 5. Five runs cannot tell those drops from chance. So: the change works for instalments, the
+  bathroom break looks like noise (3 of 5 before and after), and custom-return may be a real cost. Holding the
+  change was right on this evidence.
 
 ## version 6 — 27 Nov 2026 — fingerprint 029943b08edb
 - Shorter answers: "Answer in one short sentence." instead of "at most four sentences". Reason: shorter answers
