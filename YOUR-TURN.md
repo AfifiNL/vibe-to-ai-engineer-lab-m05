@@ -2,7 +2,8 @@
 
 Everything here runs on recorded answers and recorded verdicts: no key, no bill. Open this folder in the Claude app's
 Code tab and type the prompts as written. "Saved steps" are git tags: `start`, `eval-set`, `judge`, `judge-2`,
-`judge-fixed`, `scores`, `shorter`, `done`, `repeats`, `faq-split` and `faq-held`. Ask Claude to go to one
+`judge-fixed`, `scores`, `shorter`, `done`, `repeats`, `faq-split`, `faq-held` and
+`faq-corrected`. Ask Claude to go to one
 ("Check out the tag shorter").
 This page lives in the latest version of the lab (`master`): after a visit to a saved step, ask "Check out master"
 to see it again. New to code folders? The module 1 lab has a page for you, `START-HERE.md`.
@@ -44,8 +45,9 @@ answer must contain, in words a stranger could check. Take at least three from t
    has the least room? Then run `git diff scores shorter -- prompts/support.md` and `python3 check.py` at `shorter`.
    What would you have decided with the old checks only?
 4. *Lesson 4.* At `faq-split`, run `python3 eval.py`: which case breaks? At `faq-held`, run
-   `python3 evals/repeat.py` and compare the columns for instalments and bathroom. Then read the newest entry of
-   `prompts/CHANGELOG.md`. Was holding the change right? What would a release rule that reads five runs look like?
+   `python3 evals/repeat.py` and compare the columns for instalments, bathroom and custom-return. Then check out
+   `faq-corrected` and read the newest entry of `prompts/CHANGELOG.md`. Was holding the change right? What would a
+   release rule that reads five runs look like?
 
 ## The examiner
 
