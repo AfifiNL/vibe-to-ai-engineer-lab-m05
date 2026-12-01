@@ -4,6 +4,13 @@ Every change to `prompts/support.md` raises its `version:` line and gets an entr
 `python3 check.py` prints for the new brief. The check fails when the brief no longer matches its entry, so a brief
 changed without a note cannot pass.
 
+## retrieval change — 1 Dec 2026 (the brief is unchanged, still version 5)
+- The FAQ is cut into one section per question (`retrieve.py`): it used to be one section titled "Frequently asked
+  questions", too vague for the picking call and too long for keyword search, so the instalments answer ("No. We
+  accept card payments and PayPal.") never reached the model. Reason: the known failure `instalments`.
+- Every picking call now sees four more section titles, so its prompt changed for every question: those calls (and
+  any answer whose sections changed) were recorded once, live (`record-missing`), before `python3 eval.py`.
+
 ## version 6 — 27 Nov 2026 — fingerprint 029943b08edb
 - Shorter answers: "Answer in one short sentence." instead of "at most four sentences". Reason: shorter answers
   cost less and arrive sooner.

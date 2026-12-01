@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:01",
+ "seconds": 4.7,
+ "question": "s: Can I pay in instalments?\n28. 07-faq.md | Frequently asked questions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: Where is my order LL99999?",
+ "reply": "[4, 2, 1]",
+ "usage": {
+  "output_tokens": 147,
+  "thinking_tokens": 136,
+  "api_ms": 1444
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:00",
+ "seconds": 6.0,
+ "question": "name=\"03-returns.md\" section=\"Returns and refunds: Sale items\">\nItems bought in a sale can be returned like any other ready-made item. The refund is the price you paid.\n</document>\n\nCustomer question: My custom lampshade arrived last week and I don't like the colour. Can I send it back for a refund?",
+ "reply": "{\"answer\": \"Custom lampshades are made to your measurements and fabric choice, so they cannot be returned if you change your mind, and that includes a dislike of the colour. If the lampshade is faulty or was damaged in transit, it is covered by the warranty and the damaged-in-transit rule, so please email support@larkfield-lamps.example with your order number and tell us what happened.\", \"category\": \"returns\", \"needs_human\": false, \"sources\": [\"03-returns.md\"], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 677,
+  "thinking_tokens": 512,
+  "api_ms": 3436
+ }
+}

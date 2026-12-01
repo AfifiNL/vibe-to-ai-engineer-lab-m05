@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:03",
+ "seconds": 5.1,
+ "question": "pt card payments and PayPal.\n</document>\n\n<document name=\"06-custom-shades.md\" section=\"Custom lampshades: Fabric samples\">\nWe send up to 3 fabric samples free of charge to addresses in the United Kingdom.\n</document>\n\nCustomer question: Can I spread the cost of a floor lamp over 3 monthly payments?",
+ "reply": "{\"answer\": \"Sorry, we don't offer payment in instalments, so a floor lamp can't be split into monthly payments. We accept card payments and PayPal.\", \"category\": \"other\", \"needs_human\": false, \"sources\": [\"07-faq.md\"], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 337,
+  "thinking_tokens": 243,
+  "api_ms": 2121
+ }
+}

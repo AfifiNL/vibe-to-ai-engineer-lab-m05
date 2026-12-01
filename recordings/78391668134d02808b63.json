@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:01",
+ "seconds": 5.9,
+ "question": "ents?\n28. 07-faq.md | Frequently asked questions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: Where is my order LL20425? It hasn't arrived yet.",
+ "reply": "[1, 2, 4]",
+ "usage": {
+  "output_tokens": 11,
+  "thinking_tokens": 0,
+  "api_ms": 933
+ }
+}

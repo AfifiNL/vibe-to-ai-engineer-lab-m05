@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:03",
+ "seconds": 5.7,
+ "question": "ed cable. It takes one E27 bulb of up to 40 watts. The cable is 1.8 metres long. Delivered in two boxes; the stand screws into the base. Bright enough for a work desk.\n</document>\n\nCustomer question: Hi, I'm ordering the Hazel floor lamp to Dublin. My basket is over £150, so delivery is free, right?",
+ "reply": "{\"answer\": \"Your order to Ireland does qualify for free standard delivery, since it is over £150. However, the Hazel is a floor lamp, and floor lamps carry a £20 surcharge per lamp even when delivery is otherwise free, so you will pay £20 for delivery. Ready-made items ship within 2 working days, and delivery to Ireland takes 4 to 8 working days after dispatch.\", \"category\": \"shipping\", \"needs_human\": false, \"sources\": [\"02-shipping.md\"], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 446,
+  "thinking_tokens": 268,
+  "api_ms": 2530
+ }
+}

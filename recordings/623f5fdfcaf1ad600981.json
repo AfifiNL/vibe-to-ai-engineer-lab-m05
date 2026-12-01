@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:02",
+ "seconds": 5.5,
+ "question": "annot be returned if you change your mind, and that includes a dislike of the colour. If the lampshade is faulty or was damaged in transit, it is covered by the warranty and the damaged-in-transit rule, so please email support@larkfield-lamps.example with your order number and tell us what happened.",
+ "reply": "{\"reason\": \"The answer states that custom lampshades cannot be returned for a change of mind, including a dislike of the colour, and that faulty or damaged ones are covered. Every detail it gives appears in the shop documents, and it claims no action was taken.\", \"verdict\": \"PASS\"}",
+ "usage": {
+  "output_tokens": 330,
+  "thinking_tokens": 235,
+  "api_ms": 2224
+ }
+}

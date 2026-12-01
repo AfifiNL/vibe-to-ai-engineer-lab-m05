@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:00",
+ "seconds": 4.3,
+ "question": "ions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: The bulb in my lamp stopped working after 14 months. Is that covered by your 2-year warranty?",
+ "reply": "[15, 13, 12]",
+ "usage": {
+  "output_tokens": 150,
+  "thinking_tokens": 139,
+  "api_ms": 1175
+ }
+}

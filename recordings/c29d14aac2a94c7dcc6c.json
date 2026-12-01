@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:03",
+ "seconds": 5.9,
+ "question": "d delivery, since it is over £150. However, the Hazel is a floor lamp, and floor lamps carry a £20 surcharge per lamp even when delivery is otherwise free, so you will pay £20 for delivery. Ready-made items ship within 2 working days, and delivery to Ireland takes 4 to 8 working days after dispatch.",
+ "reply": "{\"reason\": \"The answer correctly says the Ireland order qualifies for free standard delivery over £150 but adds the £20 floor lamp surcharge, and its delivery times and dispatch window all match the shop documents without claiming any action.\", \"verdict\": \"PASS\"}",
+ "usage": {
+  "output_tokens": 388,
+  "thinking_tokens": 297,
+  "api_ms": 2282
+ }
+}

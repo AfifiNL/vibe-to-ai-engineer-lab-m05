@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:00",
+ "seconds": 4.7,
+ "question": "Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: My custom lampshade arrived last week and I don't like the colour. Can I send it back for a refund?",
+ "reply": "[10, 7, 8]",
+ "usage": {
+  "output_tokens": 236,
+  "thinking_tokens": 225,
+  "api_ms": 1719
+ }
+}

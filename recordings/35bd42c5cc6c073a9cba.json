@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:04",
+ "seconds": 5.4,
+ "question": " | Frequently asked questions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: I got a lamp 5 weeks ago and changed my mind. Can I still return it?",
+ "reply": "[7, 8, 9]",
+ "usage": {
+  "output_tokens": 159,
+  "thinking_tokens": 148,
+  "api_ms": 1309
+ }
+}

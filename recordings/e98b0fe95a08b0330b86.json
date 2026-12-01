@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:00",
+ "seconds": 5.8,
+ "question": "ument>\n\n<document name=\"04-warranty.md\" section=\"Warranty: What is covered\">\nEvery lamp has a 2-year warranty from the date of delivery. The warranty covers faults in the lamp body, the wiring,\nthe switch and the lamp holder.\n</document>\n\nCustomer question: My lamp arrived smashed. What should I do?",
+ "reply": "{\"answer\": \"I'm sorry your lamp arrived smashed. Please tell us within 7 days of delivery and send a photo of the damage and of the box. We will then send a replacement or give you a full refund, including delivery costs. You do not need to return the damaged lamp unless we ask you to.\", \"category\": \"shipping\", \"needs_human\": false, \"sources\": [\"02-shipping.md\"], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 543,
+  "thinking_tokens": 404,
+  "api_ms": 2970
+ }
+}

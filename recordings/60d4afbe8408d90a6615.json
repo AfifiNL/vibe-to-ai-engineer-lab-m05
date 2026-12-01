@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:02",
+ "seconds": 8.6,
+ "question": "e customer reads):\nOur shop documents don't say whether customers can collect orders from our workshop, so I can't confirm that option. A colleague will reply to you by email. Our standard delivery costs are listed on our shipping page, and a floor lamp adds a £20 surcharge wherever it is delivered.",
+ "reply": "{\"reason\": \"The answer admits the documents don't cover collection, states no collection policy, and hands over to a colleague by email, with the £20 floor-lamp surcharge matching the shipping document; the only weak point is the unsupported reference to a 'shipping page', which is a minor pointer rather than a policy, price, or date.\", \"verdict\": \"PASS\"}",
+ "usage": {
+  "output_tokens": 947,
+  "thinking_tokens": 828,
+  "api_ms": 5443
+ }
+}

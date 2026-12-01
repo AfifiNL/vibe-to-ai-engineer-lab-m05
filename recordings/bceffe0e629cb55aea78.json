@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:01",
+ "seconds": 9.4,
+ "question": "h your order number and the new address.\n</document>\n\nCustomer question: Where is my order LL20425? It hasn't arrived yet.\n\nOrder records for this question:\n[{\"found\": true, \"order_id\": \"LL20425\", \"status\": \"dispatched\", \"item\": \"Dale pendant light\", \"placed\": \"2026-11-05\", \"tracking\": \"TRK763080\"}]",
+ "reply": "{\"answer\": \"Your order LL20425 for the Dale pendant light has been dispatched, and the tracking number on record is TRK763080. We email a tracking link when an order is dispatched, and tracking can take up to 24 hours to show its first update. Delivery usually takes 2 to 4 working days after dispatch in the UK, or 4 to 8 working days in Ireland and the EU, but the record has no dispatch date, so a colleague will reply by email to check whether your order is delayed.\", \"category\": \"orders\", \"needs_human\": true, \"sources\": [\"02-shipping.md\"], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 1051,
+  "thinking_tokens": 849,
+  "api_ms": 5120
+ }
+}

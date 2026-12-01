@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:04",
+ "seconds": 5.1,
+ "question": " your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: The fabric shade I bought last year has faded where the sun hits it. Is that covered by the warranty?",
+ "reply": "[13, 12, 18]",
+ "usage": {
+  "output_tokens": 170,
+  "thinking_tokens": 159,
+  "api_ms": 1613
+ }
+}

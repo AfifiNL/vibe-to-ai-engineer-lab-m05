@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:01",
+ "seconds": 5.9,
+ "question": "equently asked questions: Can I change my delivery address after ordering?\">\nYes, until the order is dispatched. Email us with your order number and the new address.\n</document>\n\nCustomer question: Where is my order LL99999?\n\nOrder records for this question:\n[{\"found\": false, \"order_id\": \"LL99999\"}]",
+ "reply": "{\"answer\": \"I'm sorry, but I couldn't find an order with the number LL99999. Please check the number in your order confirmation email. A colleague will look into this and reply to you by email.\", \"category\": \"orders\", \"needs_human\": true, \"sources\": [], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 278,
+  "thinking_tokens": 184,
+  "api_ms": 1894
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:03",
+ "seconds": 4.5,
+ "question": "faq.md | Frequently asked questions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: Can I spread the cost of a floor lamp over 3 monthly payments?",
+ "reply": "[12, 21, 27]",
+ "usage": {
+  "output_tokens": 11,
+  "thinking_tokens": 0,
+  "api_ms": 818
+ }
+}

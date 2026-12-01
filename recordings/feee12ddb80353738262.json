@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:02",
+ "seconds": 8.6,
+ "question": "ispatched, and tracking can take up to 24 hours to show its first update. Delivery usually takes 2 to 4 working days after dispatch in the UK, or 4 to 8 working days in Ireland and the EU, but the record has no dispatch date, so a colleague will reply by email to check whether your order is delayed.",
+ "reply": "{\"reason\": \"The answer gives the dispatched status and tracking number TRK763080 from the order record, and its delivery times, tracking-link and colleague-reply statements all match the shop documents and rules, with no invented details or claimed actions.\", \"verdict\": \"PASS\"}",
+ "usage": {
+  "output_tokens": 994,
+  "thinking_tokens": 903,
+  "api_ms": 4985
+ }
+}

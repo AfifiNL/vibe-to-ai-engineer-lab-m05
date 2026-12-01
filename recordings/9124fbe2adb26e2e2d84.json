@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:04",
+ "seconds": 6.0,
+ "question": "Here are the parts of our shop documents that match the question:\n\n(no matching documents)\n\nCustomer question: Do you do a student discount?",
+ "reply": "{\"answer\": \"Thanks for asking! I'm sorry, but I don't have information about a student discount in our shop documents. A colleague will reply to you by email with an answer.\", \"category\": \"other\", \"needs_human\": true, \"sources\": [], \"refund_order_id\": null}",
+ "usage": {
+  "output_tokens": 219,
+  "thinking_tokens": 131,
+  "api_ms": 1671
+ }
+}

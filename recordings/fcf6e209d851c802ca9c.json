@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:04",
+ "seconds": 4.9,
+ "question": "requently asked questions: Do your lamps come with a plug?\n29. 07-faq.md | Frequently asked questions: Are your lamps safety tested?\nC. 08-catalogue.md | Product catalogue: one card per lamp (found by keyword search)\n\nQuestion: Will the Alder table lamp work with the dimmer switch in my living room?",
+ "reply": "[\"C\", 19, 16]",
+ "usage": {
+  "output_tokens": 240,
+  "thinking_tokens": 229,
+  "api_ms": 1922
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "provider": "claude-cli",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-01 23:02",
+ "seconds": 4.7,
+ "question": "stom lampshades, made to your measurements or fabric choice, cannot be returned if you change your mind. To start a return, email support@larkfield-lamps.example with your order number to receive a returns address and returns number. You pay the return delivery unless the item was faulty or damaged.",
+ "reply": "{\"reason\": \"The answer states the 30-day window from delivery for an unused item in its original packaging, matching the rule, and every other detail (custom lampshade exclusion, returns email, return delivery cost) is grounded in the documents.\", \"verdict\": \"PASS\"}",
+ "usage": {
+  "output_tokens": 335,
+  "thinking_tokens": 246,
+  "api_ms": 1808
+ }
+}
