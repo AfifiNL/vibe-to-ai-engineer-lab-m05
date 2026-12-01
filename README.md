@@ -10,9 +10,12 @@ change with the last release.
 - `python3 eval.py` runs the eval suite (`evals/cases.json`): code checks, a model judge (`prompts/judge.md`), and the
   score sheet against `scores/release.json` with the budgets in `evals/budgets.json`.
 - `python3 judge_check.py` compares the judge with our own verdicts (`evals/judge_examples.json`).
+- `python3 evals/repeat.py` grades the repeat runs (saved step `repeats`): every case asked five times, live, on
+  version 5 and on version 6 of the brief, so a regression can be told from noise. No model call on replay.
 - `model.py` is the one door to the model; `settings.json` chooses replay (recorded real replies) or a live model;
   provider `record-missing` replays what exists and records only prompts that have no recording yet.
 
 The git tags mark the states shown in the course: `start`, `eval-set`, `judge` (first judge, too little to read),
 `judge-2` (second judge, grades form it was not asked to), `judge-fixed`, `scores`, `shorter` (the tempting change, two
 regressions), `done` (back to version 5, the suite as the release rule).
+After `done`: `repeats` (five live answers per case on versions 5 and 6, recorded 1 Dec 2026; `evals/repeats/`).
