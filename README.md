@@ -1,5 +1,10 @@
 # Larkfield support assistant — lab for module 5
 
+> **Get this lab with its saved steps: clone it, do not download a ZIP.** A ZIP has no saved steps, and the lessons
+> use them. `git clone https://github.com/AfifiNL/vibe-to-ai-engineer-lab-m05` (branch `master`), or in the Code tab of the Claude desktop app ask Claude: "Clone
+> https://github.com/AfifiNL/vibe-to-ai-engineer-lab-m05 into my Documents folder, then open it." You need Python 3 and git. All six labs, and where to start:
+> https://github.com/AfifiNL/vibe-to-ai-engineer-labs
+
 An invented online lamp shop, Larkfield Lamps, has an assistant that answers customer messages from the shop's own
 documents (`docs/`) and order records (`data/orders.csv`). Module 5 adds an evaluation suite: a set of customer
 messages with what a good answer must contain, graders that score every answer, and a score sheet that compares each
@@ -24,3 +29,5 @@ bathroom) and `faq-held` (not released: back to the released search; repeat runs
 
 Your turn: `YOUR-TURN.md` has the module task, one task per lesson and an examiner prompt. It lives on the latest
 version of the lab (branch `master`, after `faq-held`); every task runs on recorded replies.
+
+Licence: MIT (`LICENSE`). Larkfield Lamps, its staff, customers and orders are invented.
